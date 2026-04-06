@@ -1,0 +1,2265 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Naxshop - Azərbaycanın Online Alışveriş Mərkəzi</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #8B1E3F;
+            --primary-dark: #6B1530;
+            --primary-light: #A62E52;
+            --secondary: #C73E1D;
+            --accent: #E85D04;
+            --gold: #F48C06;
+            
+            --bg: #FFFAF5;
+            --card-bg: #FFFCF8;
+            --text: #0f172a;
+            --text-secondary: #64748b;
+            --border: #e2e8f0;
+            --success: #22c55e;
+            --error: #ef4444;
+            
+            --shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+            --shadow-hover: 0 20px 25px -5px rgba(0,0,0,0.1);
+            --shadow-lg: 0 25px 50px -12px rgba(99, 102, 241, 0.25);
+            
+            --gradient-primary: linear-gradient(135deg, #8B1E3F 0%, #A62E52 50%, #C73E1D 100%);
+            --gradient-secondary: linear-gradient(135deg, #C73E1D 0%, #8B1E3F 100%);
+            --gradient-accent: linear-gradient(135deg, #E85D04 0%, #F48C06 100%);
+        }
+
+        [data-theme="dark"] {
+            --bg: #FFFAF5;
+            --card-bg: #FFFCF8;
+            --text: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --border: #334155;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #FDF5E6;
+            color: var(--text);
+            transition: all 0.3s ease;
+            line-height: 1.6;
+        }
+
+        /* Auth Pages */
+        .auth-page {
+            min-height: 100vh;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            background: var(--gradient-primary);
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .auth-page.active {
+            display: flex;
+        }
+
+        .auth-container {
+            background: var(--card-bg);
+            border-radius: 24px;
+            box-shadow: var(--shadow-lg);
+            width: 100%;
+            max-width: 480px;
+            padding: 48px;
+            animation: slideUp 0.6s ease;
+            position: relative;
+            z-index: 1;
+            border: 1px solid var(--border);
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .auth-logo {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .auth-logo a {
+            font-size: 36px;
+            font-weight: 900;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+        }
+
+        .auth-title {
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 8px;
+            text-align: center;
+        }
+
+        .auth-subtitle {
+            color: var(--text-secondary);
+            text-align: center;
+            margin-bottom: 32px;
+            font-size: 15px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            background: var(--bg);
+            color: var(--text);
+            font-size: 15px;
+            transition: all 0.3s;
+            font-family: inherit;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+        }
+
+        .btn-auth {
+            width: 100%;
+            padding: 16px;
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-auth:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.4);
+        }
+
+        /* Main App */
+        .app-container {
+            display: none;
+        }
+
+        .app-container.active {
+            display: block;
+        }
+
+        /* Header */
+        .header {
+            background: var(--card-bg);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .header-top {
+            background: var(--gradient-primary);
+            color: white;
+            text-align: center;
+            padding: 10px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .header-main {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 24px;
+            gap: 24px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 32px;
+            font-weight: 900;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .search-bar {
+            flex: 1;
+            max-width: 600px;
+            position: relative;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 14px 50px 14px 20px;
+            border: 2px solid var(--border);
+            border-radius: 30px;
+            background: var(--bg);
+            font-size: 15px;
+            transition: all 0.3s;
+        }
+
+        .search-bar input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .search-bar button {
+            position: absolute;
+            right: 6px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--gradient-primary);
+            border: none;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .header-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            color: var(--text);
+            font-size: 12px;
+            font-weight: 600;
+            transition: all 0.3s;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px 16px;
+            border-radius: 12px;
+        }
+
+        .header-btn:hover {
+            color: var(--primary);
+            background: rgba(99, 102, 241, 0.1);
+        }
+
+        .header-btn i {
+            font-size: 22px;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: 0;
+            right: 8px;
+            background: var(--accent);
+            color: white;
+            font-size: 10px;
+            font-weight: 800;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid var(--card-bg);
+        }
+
+        /* Navigation */
+        .nav-categories {
+            background: var(--card-bg);
+            border-top: 1px solid var(--border);
+            overflow-x: auto;
+            scrollbar-width: none;
+            padding: 0 24px;
+        }
+
+        .nav-list {
+            display: flex;
+            gap: 8px;
+            padding: 12px 0;
+            list-style: none;
+            white-space: nowrap;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .nav-list button {
+            padding: 10px 20px;
+            color: var(--text-secondary);
+            background: transparent;
+            border: none;
+            font-size: 14px;
+            font-weight: 600;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .nav-list button:hover, .nav-list button.active {
+            color: white;
+            background: var(--gradient-primary);
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+        }
+
+        /* Pages */
+        .page {
+            display: none;
+            max-width: 1400px;
+            margin: 0 auto;
+            min-height: calc(100vh - 200px);
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* Hero */
+        .hero {
+            margin: 24px;
+            border-radius: 24px;
+            overflow: hidden;
+            position: relative;
+            height: 500px;
+            background: var(--gradient-primary);
+            display: flex;
+            align-items: center;
+            padding: 60px;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .hero-content {
+            color: white;
+            max-width: 600px;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 56px;
+            font-weight: 900;
+            margin-bottom: 20px;
+            line-height: 1.1;
+        }
+
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 32px;
+            opacity: 0.95;
+        }
+
+        .btn-primary {
+            background: white;
+            color: var(--primary);
+            padding: 16px 32px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .btn-secondary {
+            background: var(--bg);
+            color: var(--text);
+            padding: 14px 28px;
+            border-radius: 12px;
+            font-weight: 600;
+            border: 2px solid var(--border);
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        /* Section */
+        .section {
+            padding: 48px 24px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 32px;
+        }
+
+        .section-title {
+            font-size: 28px;
+            font-weight: 800;
+            position: relative;
+            padding-left: 16px;
+        }
+
+        .section-title::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 4px;
+            height: 32px;
+            background: var(--gradient-primary);
+            border-radius: 2px;
+        }
+
+        /* Products Grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 24px;
+        }
+
+        .product-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.4s;
+            border: 1px solid var(--border);
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-12px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            background: var(--gradient-accent);
+            color: white;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 800;
+            z-index: 2;
+        }
+
+        .wishlist-btn {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.95);
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            z-index: 2;
+        }
+
+        .wishlist-btn:hover, .wishlist-btn.active {
+            background: var(--accent);
+            color: white;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 320px;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .product-card:hover .product-image {
+            transform: scale(1.05);
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-brand {
+            color: var(--primary);
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+
+        .product-name {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            line-height: 1.5;
+        }
+
+        .product-price {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .current-price {
+            font-size: 20px;
+            font-weight: 800;
+        }
+
+        .original-price {
+            font-size: 14px;
+            color: var(--text-secondary);
+            text-decoration: line-through;
+        }
+
+        .add-to-cart {
+            width: 100%;
+            padding: 14px;
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.3s;
+        }
+
+        .product-card:hover .add-to-cart {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Seller Dashboard */
+        .seller-dashboard {
+            padding: 40px 24px;
+        }
+
+        .seller-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 32px;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .seller-title {
+            font-size: 32px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .seller-badge {
+            background: var(--gradient-secondary);
+            color: white;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 24px;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            transition: all 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .stat-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-bottom: 16px;
+        }
+
+        .stat-value {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        /* Add Product Modal */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            background: var(--card-bg);
+            border-radius: 24px;
+            padding: 40px;
+            width: 100%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: slideUp 0.3s ease;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .modal-title {
+            font-size: 24px;
+            font-weight: 800;
+        }
+
+        .close-btn {
+            background: var(--bg);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .close-btn:hover {
+            background: var(--error);
+            color: white;
+        }
+
+        /* Orders Page */
+        .orders-page {
+            padding: 40px 24px;
+        }
+
+        .orders-tabs {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 32px;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 16px;
+        }
+
+        .orders-tab {
+            padding: 12px 24px;
+            border: none;
+            background: none;
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            cursor: pointer;
+            border-radius: 12px;
+            transition: all 0.3s;
+        }
+
+        .orders-tab:hover, .orders-tab.active {
+            color: var(--primary);
+            background: rgba(99, 102, 241, 0.1);
+        }
+
+        .order-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 24px;
+            margin-bottom: 16px;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            transition: all 0.3s;
+        }
+
+        .order-card:hover {
+            box-shadow: var(--shadow-hover);
+        }
+
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .order-id {
+            font-weight: 700;
+            font-size: 16px;
+        }
+
+        .order-status {
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .status-delivered {
+            background: rgba(34, 197, 94, 0.1);
+            color: var(--success);
+        }
+
+        .status-preparing {
+            background: rgba(245, 158, 11, 0.1);
+            color: var(--gold);
+        }
+
+        .status-shipped {
+            background: rgba(99, 102, 241, 0.1);
+            color: var(--primary);
+        }
+
+        .order-items {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .order-item-img {
+            width: 80px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+
+        .order-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 16px;
+            border-top: 1px solid var(--border);
+        }
+
+        /* Cosmetics Face Test Section */
+        .cosmetics-section {
+            padding: 40px 24px;
+        }
+
+        .face-test-container {
+            background: var(--card-bg);
+            border-radius: 24px;
+            padding: 40px;
+            margin-bottom: 40px;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+        }
+
+        .face-test-header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .face-test-title {
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .face-test-subtitle {
+            color: var(--text-secondary);
+        }
+
+        .face-upload-area {
+            border: 3px dashed var(--border);
+            border-radius: 20px;
+            padding: 60px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 24px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .face-upload-area:hover, .face-upload-area.has-image {
+            border-color: var(--primary);
+            background: rgba(99, 102, 241, 0.05);
+        }
+
+        .face-upload-area input {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .upload-icon {
+            font-size: 64px;
+            color: var(--primary);
+            margin-bottom: 16px;
+        }
+
+        .upload-text {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .upload-hint {
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        .face-preview {
+            max-width: 300px;
+            max-height: 300px;
+            border-radius: 16px;
+            display: none;
+            margin: 0 auto;
+        }
+
+        .face-preview.active {
+            display: block;
+        }
+
+        .cosmetics-controls {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 32px;
+        }
+
+        .cosmetic-control {
+            background: var(--bg);
+            border-radius: 16px;
+            padding: 20px;
+            border: 1px solid var(--border);
+        }
+
+        .control-label {
+            font-weight: 700;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .color-options {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .color-option {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 3px solid transparent;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .color-option:hover, .color-option.active {
+            transform: scale(1.1);
+            border-color: var(--text);
+        }
+
+        .color-option.active::after {
+            content: '✓';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-weight: 700;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+        }
+
+        .intensity-slider {
+            width: 100%;
+            margin-top: 12px;
+        }
+
+        .test-result {
+            background: var(--gradient-primary);
+            color: white;
+            padding: 24px;
+            border-radius: 16px;
+            margin-top: 24px;
+            display: none;
+        }
+
+        .test-result.active {
+            display: block;
+            animation: slideUp 0.5s ease;
+        }
+
+        /* Profile Page */
+        .profile-page {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+
+        .profile-header {
+            background: var(--card-bg);
+            border-radius: 24px;
+            padding: 32px;
+            margin-bottom: 24px;
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .profile-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: var(--gradient-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 40px;
+            font-weight: 800;
+        }
+
+        .profile-info h2 {
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .profile-info p {
+            color: var(--text-secondary);
+        }
+
+        .profile-menu {
+            background: var(--card-bg);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+
+        .profile-menu-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 24px;
+            background: none;
+            border: none;
+            border-bottom: 1px solid var(--border);
+            width: 100%;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: var(--text);
+        }
+
+        .profile-menu-item:hover {
+            background: var(--bg);
+            padding-left: 28px;
+        }
+
+        .profile-menu-item i:first-child {
+            margin-right: 16px;
+            color: var(--primary);
+            width: 24px;
+        }
+
+        .badge-new {
+            background: var(--accent);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            margin-left: 8px;
+        }
+
+        /* Cart Page */
+        .cart-page {
+            padding: 40px 24px;
+        }
+
+        .cart-title {
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 32px;
+        }
+
+        .cart-empty {
+            text-align: center;
+            padding: 80px;
+            background: var(--card-bg);
+            border-radius: 24px;
+            border: 2px dashed var(--border);
+        }
+
+        .cart-items {
+            background: var(--card-bg);
+            border-radius: 24px;
+            padding: 32px;
+        }
+
+        .cart-item {
+            display: flex;
+            gap: 24px;
+            padding: 24px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .cart-item-image {
+            width: 140px;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 16px;
+        }
+
+        .cart-item-details {
+            flex: 1;
+        }
+
+        .cart-summary {
+            background: var(--card-bg);
+            border-radius: 24px;
+            padding: 32px;
+            border: 1px solid var(--border);
+            height: fit-content;
+        }
+
+        /* Mobile Nav */
+        .mobile-nav {
+            display: none;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--card-bg);
+            border-top: 1px solid var(--border);
+            padding: 12px 0 8px;
+            z-index: 1000;
+        }
+
+        .mobile-nav-list {
+            display: flex;
+            justify-content: space-around;
+            list-style: none;
+        }
+
+        .mobile-nav button {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            color: var(--text-secondary);
+            background: none;
+            border: none;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            padding: 8px 16px;
+            border-radius: 16px;
+        }
+
+        .mobile-nav button.active {
+            color: var(--primary);
+            background: rgba(99, 102, 241, 0.1);
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 100px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--text);
+            color: white;
+            padding: 16px 28px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            opacity: 0;
+            transition: all 0.4s;
+            z-index: 3000;
+            font-weight: 600;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero {
+                height: 400px;
+                padding: 32px;
+            }
+            .hero h1 {
+                font-size: 36px;
+            }
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 16px;
+            }
+            .mobile-nav {
+                display: block;
+            }
+            body {
+                padding-bottom: 80px;
+            }
+            .profile-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            .orders-tabs {
+                overflow-x: auto;
+            }
+            .order-header, .order-footer {
+                flex-direction: column;
+                gap: 12px;
+                align-items: flex-start;
+            }
+        }
+    </style>
+<base target="_blank">
+</head>
+<body>
+
+    <!-- LOGIN PAGE -->
+    <div id="loginPage" class="auth-page active">
+        <div class="auth-container">
+            <div class="auth-logo">
+                <a onclick="showPage('home')">
+                    <i class="fas fa-shopping-bag"></i>
+                    NaxShop
+                </a>
+            </div>
+            <h2 class="auth-title">Xoş Gəldiniz</h2>
+            <p class="auth-subtitle">Hesabınıza daxil olun</p>
+            
+            <form onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label>E-poçt</label>
+                    <input type="email" id="loginEmail" placeholder="ornek@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Şifrə</label>
+                    <input type="password" id="loginPassword" placeholder="••••••••" required>
+                </div>
+                
+                <button type="submit" class="btn-auth">
+                    <i class="fas fa-sign-in-alt"></i>
+                    Daxil Ol
+                </button>
+            </form>
+
+            <div style="text-align: center; margin-top: 24px; color: var(--text-secondary);">
+                Hesabınız yoxdur? <a onclick="showPage('register')" style="color: var(--primary); font-weight: 700; cursor: pointer;">Qeydiyyatdan keçin</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- REGISTER PAGE -->
+    <div id="registerPage" class="auth-page">
+        <div class="auth-container">
+            <div class="auth-logo">
+                <a onclick="showPage('home')">
+                    <i class="fas fa-shopping-bag"></i>
+                    NaxShop
+                </a>
+            </div>
+            <h2 class="auth-title">Hesab Yaradın</h2>
+            <p class="auth-subtitle">NaxShop ailəsinə qoşulun</p>
+            
+            <form onsubmit="handleRegister(event)">
+                <div class="form-group">
+                    <label>Ad Soyad</label>
+                    <input type="text" id="regName" placeholder="Mehriban Necefova" required>
+                </div>
+                <div class="form-group">
+                    <label>E-poçt</label>
+                    <input type="email" id="regEmail" placeholder="ornek@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Şifrə</label>
+                    <input type="password" id="regPassword" placeholder="Ən az 6 simvol" required minlength="6">
+                </div>
+                
+                <button type="submit" class="btn-auth">
+                    <i class="fas fa-user-plus"></i>
+                    Qeydiyyatdan Keç
+                </button>
+            </form>
+
+            <div style="text-align: center; margin-top: 24px; color: var(--text-secondary);">
+                Artıq hesabınız var? <a onclick="showPage('login')" style="color: var(--primary); font-weight: 700; cursor: pointer;">Daxil olun</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN APP -->
+    <div id="appContainer" class="app-container">
+        
+        <!-- Header -->
+        <header class="header">
+            <div class="header-top">
+                🚚 150 AZN və üstü alışverişlərdə ÇATDIRILMA PULSUZ!
+            </div>
+            <div class="header-main">
+                <button class="logo" onclick="showPage('home')">
+                    <i class="fas fa-shopping-bag"></i>
+                    NaxShop
+                </button>
+                
+                <div class="search-bar">
+                    <input type="text" placeholder="Məhsul axtar..." id="searchInput">
+                    <button onclick="handleSearch()"><i class="fas fa-search"></i></button>
+                </div>
+
+                <div class="header-actions">
+                    <button class="header-btn" onclick="showPage('seller')">
+                        <i class="fas fa-store"></i>
+                        <span>Satıcı</span>
+                    </button>
+                    <button class="header-btn" onclick="showPage('profile')">
+                        <i class="fas fa-user"></i>
+                        <span>Hesabım</span>
+                    </button>
+                    <button class="header-btn" onclick="showPage('favorites')">
+                        <i class="fas fa-heart"></i>
+                        <span>Seçilmiş</span>
+                    </button>
+                    <button class="header-btn" onclick="showPage('cart')" style="position: relative;">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span>Səbət</span>
+                        <span class="cart-count" id="cartCount">0</span>
+                    </button>
+                </div>
+            </div>
+            
+            <nav class="nav-categories">
+                <ul class="nav-list">
+                    <li><button onclick="showCategory('kadin')" id="nav-kadin">Qadın</button></li>
+                    <li><button onclick="showCategory('erkek')" id="nav-erkek">Kişi</button></li>
+                    <li><button onclick="showCategory('cocuk')" id="nav-cocuk">Uşaq</button></li>
+                    <li><button onclick="showCategory('ev')" id="nav-ev">Ev</button></li>
+                    <li><button onclick="showCategory('kozmetik')" id="nav-kozmetik">Kosmetika</button></li>
+                    <li><button onclick="showCategory('elektronik')" id="nav-elektronik">Elektronika</button></li>
+                </ul>
+            </nav>
+        </header>
+
+        <!-- HOME PAGE -->
+        <div id="homePage" class="page active">
+            <section class="hero">
+                <div class="hero-content">
+                    <h1>Yay Endirimləri!</h1>
+                    <p>Sevdiyiniz brendlərdə 70%-ə qədər endirim</p>
+                    <button class="btn-primary" onclick="showCategory('kadin')">
+                        Kəşf Et <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </section>
+
+            <section class="section">
+                <div class="section-header">
+                    <h2 class="section-title">Populyar Məhsullar</h2>
+                    <button class="btn-primary" style="padding: 10px 20px; font-size: 14px;" onclick="showCategory('all')">
+                        Hamısı <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+                <div class="products-grid" id="productsGrid"></div>
+            </section>
+        </div>
+
+        <!-- CATEGORY PAGE -->
+        <div id="categoryPage" class="page">
+            <div style="padding: 40px 24px;">
+                <h1 id="categoryTitle" style="font-size: 36px; font-weight: 800; margin-bottom: 24px;">Kateqoriya</h1>
+                <div class="products-grid" id="categoryProducts"></div>
+            </div>
+        </div>
+
+        <!-- KOSMETIKA PAGE - Üz Rəngi Testi -->
+        <div id="kosmetikPage" class="page cosmetics-section">
+            <div class="section-header">
+                <h2 class="section-title">Kosmetika & Üz Rəngi Testi</h2>
+            </div>
+
+            <div class="face-test-container">
+                <div class="face-test-header">
+                    <h3 class="face-test-title"><i class="fas fa-magic" style="color: var(--primary);"></i> Virtual Makiyaj Testi</h3>
+                    <p class="face-test-subtitle">Şəklinizi yükləyin və məhsulların üz rənginizə uyğunluğunu yoxlayın</p>
+                </div>
+
+                <div class="face-upload-area" id="faceUploadArea" onclick="document.getElementById('faceInput').click()">
+                    <input type="file" id="faceInput" accept="image/*" onchange="handleFaceUpload(event)">
+                    <div id="uploadContent">
+                        <div class="upload-icon"><i class="fas fa-camera"></i></div>
+                        <div class="upload-text">Üz şəklinizi yükləyin</div>
+                        <div class="upload-hint">JPG, PNG formatları dəstəklənir</div>
+                    </div>
+                    <img id="facePreview" class="face-preview" alt="Yüklənmiş üz">
+                </div>
+
+                <div class="cosmetics-controls" id="cosmeticsControls" style="display: none;">
+                    <div class="cosmetic-control">
+                        <label class="control-label"><i class="fas fa-palette"></i> Tonal Krem</label>
+                        <div class="color-options">
+                            <div class="color-option active" style="background: #f5d0b5;" onclick="selectTone(this, 'light')" title="Açıq"></div>
+                            <div class="color-option" style="background: #e8b89a;" onclick="selectTone(this, 'medium')" title="Orta"></div>
+                            <div class="color-option" style="background: #c68642;" onclick="selectTone(this, 'tan')" title="Bronz"></div>
+                            <div class="color-option" style="background: #8d5524;" onclick="selectTone(this, 'dark')" title="Tünd"></div>
+                        </div>
+                        <input type="range" class="intensity-slider" min="0" max="100" value="50" onchange="updateIntensity('foundation', this.value)">
+                    </div>
+
+                    <div class="cosmetic-control">
+                        <label class="control-label"><i class="fas fa-kiss"></i> Dodaq Boyası</label>
+                        <div class="color-options">
+                            <div class="color-option" style="background: #ff6b6b;" onclick="selectLipColor(this, '#ff6b6b')"></div>
+                            <div class="color-option" style="background: #f06595;" onclick="selectLipColor(this, '#f06595')"></div>
+                            <div class="color-option active" style="background: #cc5de8;" onclick="selectLipColor(this, '#cc5de8')"></div>
+                            <div class="color-option" style="background: #e03131;" onclick="selectLipColor(this, '#e03131')"></div>
+                            <div class="color-option" style="background: #fd7e14;" onclick="selectLipColor(this, '#fd7e14')"></div>
+                        </div>
+                        <input type="range" class="intensity-slider" min="0" max="100" value="60" onchange="updateIntensity('lipstick', this.value)">
+                    </div>
+
+                    <div class="cosmetic-control">
+                        <label class="control-label"><i class="fas fa-eye"></i> Göz Kölgəsi</label>
+                        <div class="color-options">
+                            <div class="color-option" style="background: #fab005;" onclick="selectEyeColor(this, '#fab005')"></div>
+                            <div class="color-option active" style="background: #7950f2;" onclick="selectEyeColor(this, '#7950f2')"></div>
+                            <div class="color-option" style="background: #40c057;" onclick="selectEyeColor(this, '#40c057')"></div>
+                            <div class="color-option" style="background: #be4bdb;" onclick="selectEyeColor(this, '#be4bdb')"></div>
+                            <div class="color-option" style="background: #212529;" onclick="selectEyeColor(this, '#212529')"></div>
+                        </div>
+                        <input type="range" class="intensity-slider" min="0" max="100" value="40" onchange="updateIntensity('eyeshadow', this.value)">
+                    </div>
+
+                    <div class="cosmetic-control">
+                        <label class="control-label"><i class="fas fa-sun"></i> Bronzer</label>
+                        <div class="color-options">
+                            <div class="color-option" style="background: #f4a261;" onclick="selectBronzer(this, '#f4a261')"></div>
+                            <div class="color-option active" style="background: #e76f51;" onclick="selectBronzer(this, '#e76f51')"></div>
+                            <div class="color-option" style="background: #d4a373;" onclick="selectBronzer(this, '#d4a373')"></div>
+                        </div>
+                        <input type="range" class="intensity-slider" min="0" max="100" value="30" onchange="updateIntensity('bronzer', this.value)">
+                    </div>
+                </div>
+
+                <div class="test-result" id="testResult">
+                    <h4><i class="fas fa-check-circle"></i> Təhlil Nəticəsi</h4>
+                    <p id="testResultText">Məhsul rəngləri üz tonunuza uyğundur!</p>
+                </div>
+            </div>
+
+            <div class="products-grid" id="kosmetikProducts"></div>
+        </div>
+
+        <!-- SELLER DASHBOARD PAGE -->
+        <div id="sellerPage" class="page seller-dashboard">
+            <div class="seller-header">
+                <div class="seller-title">
+                    <i class="fas fa-store" style="color: var(--primary);"></i>
+                    Satıcı Paneli
+                    <span class="seller-badge">Premium</span>
+                </div>
+                <button class="btn-primary" onclick="openAddProductModal()">
+                    <i class="fas fa-plus"></i> Yeni Məhsul Əlavə Et
+                </button>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: rgba(99, 102, 241, 0.1); color: var(--primary);">
+                        <i class="fas fa-shopping-bag"></i>
+                    </div>
+                    <div class="stat-value">1,234</div>
+                    <div class="stat-label">Ümumi Satış</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: rgba(16, 185, 129, 0.1); color: var(--secondary);">
+                        <i class="fas fa-money-bill-wave"></i>
+                    </div>
+                    <div class="stat-value">45,678 AZN</div>
+                    <div class="stat-label">Ümumi Gəlir</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: rgba(245, 158, 11, 0.1); color: var(--gold);">
+                        <i class="fas fa-box-open"></i>
+                    </div>
+                    <div class="stat-value">89</div>
+                    <div class="stat-label">Aktiv Sifariş</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: rgba(244, 63, 94, 0.1); color: var(--accent);">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="stat-value">4.8</div>
+                    <div class="stat-label">Reytinq</div>
+                </div>
+            </div>
+
+            <div style="background: var(--card-bg); border-radius: 20px; padding: 32px; border: 1px solid var(--border);">
+                <h3 style="font-size: 20px; font-weight: 800; margin-bottom: 24px;">Son Sifarişlər</h3>
+                
+                <div class="order-card">
+                    <div class="order-header">
+                        <div>
+                            <div class="order-id">#ORD-2026-001</div>
+                            <div style="color: var(--text-secondary); font-size: 14px; margin-top: 4px;">24 Mart 2026</div>
+                        </div>
+                        <span class="order-status status-delivered">Çatdırıldı</span>
+                    </div>
+                    <div class="order-items">
+                        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=150&h=150&fit=crop" class="order-item-img">
+                        <div>
+                            <div style="font-weight: 700;">Nike Air Max 270</div>
+                            <div style="color: var(--text-secondary); font-size: 14px;">2 ədəd | Ölçü: 42</div>
+                        </div>
+                    </div>
+                    <div class="order-footer">
+                        <div style="font-weight: 800; color: var(--primary); font-size: 18px;">379.98 AZN</div>
+                        <button class="btn-secondary" style="padding: 8px 16px; font-size: 14px;" onclick="showToast('Sifariş detalları')">
+                            <i class="fas fa-eye"></i> Detallar
+                        </button>
+                    </div>
+                </div>
+
+                <div class="order-card">
+                    <div class="order-header">
+                        <div>
+                            <div class="order-id">#ORD-2026-002</div>
+                            <div style="color: var(--text-secondary); font-size: 14px; margin-top: 4px;">23 Mart 2026</div>
+                        </div>
+                        <span class="order-status status-preparing">Hazırlanır</span>
+                    </div>
+                    <div class="order-items">
+                        <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=150&h=150&fit=crop" class="order-item-img">
+                        <div>
+                            <div style="font-weight: 700;">Zara Blazer Gödəkçə</div>
+                            <div style="color: var(--text-secondary); font-size: 14px;">1 ədəd | Ölçü: M</div>
+                        </div>
+                    </div>
+                    <div class="order-footer">
+                        <div style="font-weight: 800; color: var(--primary); font-size: 18px;">89.99 AZN</div>
+                        <button class="btn-secondary" style="padding: 8px 16px; font-size: 14px;" onclick="showToast('Sifariş detalları')">
+                            <i class="fas fa-eye"></i> Detallar
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div style="margin-top: 32px; display: flex; gap: 12px; flex-wrap: wrap;">
+                <button class="btn-secondary" onclick="showToast('Məhsullar siyahısı açıldı')">
+                    <i class="fas fa-box"></i> Bütün Məhsullar
+                </button>
+                <button class="btn-secondary" onclick="showToast('Analitika səhifəsi açıldı')">
+                    <i class="fas fa-chart-line"></i> Analitika
+                </button>
+                <button class="btn-secondary" onclick="showToast('Mesajlar səhifəsi açıldı')">
+                    <i class="fas fa-comments"></i> Mesajlar
+                </button>
+                <button class="btn-secondary" onclick="showToast('Parametrlər səhifəsi açıldı')">
+                    <i class="fas fa-cog"></i> Parametrlər
+                </button>
+            </div>
+        </div>
+
+        <!-- ADD PRODUCT MODAL -->
+        <div class="modal-overlay" id="addProductModal">
+            <div class="modal">
+                <div class="modal-header">
+                    <h3 class="modal-title"><i class="fas fa-plus-circle" style="color: var(--primary);"></i> Yeni Məhsul Əlavə Et</h3>
+                    <button class="close-btn" onclick="closeAddProductModal()">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                
+                <form onsubmit="handleAddProduct(event)">
+                    <div class="form-group">
+                        <label>Məhsul Adı</label>
+                        <input type="text" id="productName" placeholder="Məsələn: Nike Air Max" required>
+                    </div>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                        <div class="form-group">
+                            <label>Qiymət (AZN)</label>
+                            <input type="number" id="productPrice" placeholder="99.99" step="0.01" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Endirimli Qiymət</label>
+                            <input type="number" id="productDiscount" placeholder="79.99" step="0.01">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Kateqoriya</label>
+                        <select id="productCategory" required>
+                            <option value="">Kateqoriya seçin</option>
+                            <option value="kadin">Qadın Geyim</option>
+                            <option value="erkek">Kişi Geyim</option>
+                            <option value="cocuk">Uşaq Geyim</option>
+                            <option value="kozmetik">Kosmetika</option>
+                            <option value="ev">Ev & Yaşam</option>
+                            <option value="elektronik">Elektronika</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Brend</label>
+                        <input type="text" id="productBrand" placeholder="Məsələn: Nike, Zara, H&M" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Məhsul Təsviri</label>
+                        <textarea id="productDesc" placeholder="Məhsul haqqında ətraflı məlumat..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Şəkil URL</label>
+                        <input type="url" id="productImage" placeholder="https://example.com/image.jpg">
+                    </div>
+
+                    <button type="submit" class="btn-auth" style="margin-top: 8px;">
+                        <i class="fas fa-check"></i> Məhsulu Əlavə Et
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- ORDERS PAGE -->
+        <div id="ordersPage" class="page orders-page">
+            <h1 class="cart-title"><i class="fas fa-box" style="color: var(--primary);"></i> Sifarişlərim</h1>
+            
+            <div class="orders-tabs">
+                <button class="orders-tab active" onclick="filterOrders('all', this)">Hamısı (12)</button>
+                <button class="orders-tab" onclick="filterOrders('active', this)">Aktiv (3)</button>
+                <button class="orders-tab" onclick="filterOrders('delivered', this)">Çatdırılmış (8)</button>
+                <button class="orders-tab" onclick="filterOrders('cancelled', this)">Ləğv Edilmiş (1)</button>
+            </div>
+
+            <div id="ordersList">
+                <div class="order-card">
+                    <div class="order-header">
+                        <div>
+                            <div class="order-id">#NS-2026-00128</div>
+                            <div style="color: var(--text-secondary); font-size: 14px; margin-top: 4px;">25 Mart 2026, 14:30</div>
+                        </div>
+                        <span class="order-status status-shipped">Yoldadır</span>
+                    </div>
+                    <div class="order-items">
+                        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=150&h=150&fit=crop" class="order-item-img">
+                        <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=150&h=150&fit=crop" class="order-item-img">
+                        <div style="display: flex; align-items: center; justify-content: center; width: 80px; height: 100px; background: var(--bg); border-radius: 12px; color: var(--text-secondary); font-weight: 600;">+2</div>
+                    </div>
+                    <div class="order-footer">
+                        <div>
+                            <div style="font-weight: 800; color: var(--primary); font-size: 20px;">567.96 AZN</div>
+                            <div style="color: var(--text-secondary); font-size: 14px;">4 məhsul</div>
+                        </div>
+                        <div style="display: flex; gap: 12px;">
+                            <button class="btn-secondary" onclick="showToast('Sifariş izlənilir')">
+                                <i class="fas fa-map-marker-alt"></i> İzlə
+                            </button>
+                            <button class="btn-primary" style="padding: 10px 20px; font-size: 14px;" onclick="showToast('Sifariş detalları')">
+                                Detallar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="order-card">
+                    <div class="order-header">
+                        <div>
+                            <div class="order-id">#NS-2026-00115</div>
+                            <div style="color: var(--text-secondary); font-size: 14px; margin-top: 4px;">20 Mart 2026, 09:15</div>
+                        </div>
+                        <span class="order-status status-delivered">Çatdırıldı</span>
+                    </div>
+                    <div class="order-items">
+                        <img src="https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=150&h=150&fit=crop" class="order-item-img">
+                    </div>
+                    <div class="order-footer">
+                        <div>
+                            <div style="font-weight: 800; color: var(--primary); font-size: 20px;">89.99 AZN</div>
+                            <div style="color: var(--text-secondary); font-size: 14px;">1 məhsul</div>
+                        </div>
+                        <div style="display: flex; gap: 12px;">
+                            <button class="btn-secondary" onclick="showToast('Qaytarma tələbi göndərildi')">
+                                <i class="fas fa-undo"></i> Qaytar
+                            </button>
+                            <button class="btn-primary" style="padding: 10px 20px; font-size: 14px;" onclick="showToast('Sifariş detalları')">
+                                Detallar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ADDRESSES PAGE -->
+        <div id="addressesPage" class="page orders-page">
+            <h1 class="cart-title"><i class="fas fa-map-marker-alt" style="color: var(--primary);"></i> Ünvanlarım</h1>
+            
+            <button class="btn-primary" style="margin-bottom: 24px;" onclick="showToast('Yeni ünvan əlavə edildi')">
+                <i class="fas fa-plus"></i> Yeni Ünvan Əlavə Et
+            </button>
+
+            <div class="order-card" style="border: 2px solid var(--primary);">
+                <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 16px;">
+                    <div>
+                        <div style="font-weight: 800; font-size: 18px; margin-bottom: 4px;">Ev Ünvanı</div>
+                        <span style="background: var(--primary); color: white; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 700;">Varsayılan</span>
+                    </div>
+                    <div style="display: flex; gap: 8px;">
+                        <button class="close-btn" style="width: 36px; height: 36px;" onclick="showToast('Ünvan redaktə edildi')">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="close-btn" style="width: 36px; height: 36px;" onclick="showToast('Ünvan silindi')">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+                <div style="color: var(--text-secondary); line-height: 1.8;">
+                    <p><i class="fas fa-user" style="width: 20px; color: var(--primary);"></i> Mehriban Necefova</p>
+                    <p><i class="fas fa-phone" style="width: 20px; color: var(--primary);"></i> +994 60 225 03 08</p>
+                    <p><i class="fas fa-home" style="width: 20px; color: var(--primary);"></i> Naxçıvan şəhəri, Əhməd bəy Ağaoğlu küçəsi 15, mənzil 24</p>
+                    <p><i class="fas fa-mail-bulk" style="width: 20px; color: var(--primary);"></i> AZ 7000</p>
+                </div>
+            </div>
+
+            <div class="order-card">
+                <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 16px;">
+                    <div>
+                        <div style="font-weight: 800; font-size: 18px; margin-bottom: 4px;">İş Ünvanı</div>
+                    </div>
+                    <div style="display: flex; gap: 8px;">
+                        <button class="close-btn" style="width: 36px; height: 36px;" onclick="showToast('Varsayılan olaraq təyin edildi')">
+                            <i class="fas fa-check"></i>
+                        </button>
+                        <button class="close-btn" style="width: 36px; height: 36px;" onclick="showToast('Ünvan redaktə edildi')">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="close-btn" style="width: 36px; height: 36px;" onclick="showToast('Ünvan silindi')">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+                <div style="color: var(--text-secondary); line-height: 1.8;">
+                    <p><i class="fas fa-user" style="width: 20px; color: var(--primary);"></i> Mehriban Necefova</p>
+                    <p><i class="fas fa-phone" style="width: 20px; color: var(--primary);"></i> +994 60 225 03 08</p>
+                    <p><i class="fas fa-building" style="width: 20px; color: var(--primary);"></i> Naxçıvan şəhəri, Heydər Əliyev prospekti 1, ofis 305</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- COUPONS PAGE -->
+        <div id="couponsPage" class="page orders-page">
+            <h1 class="cart-title"><i class="fas fa-ticket-alt" style="color: var(--primary);"></i> Endirim Kuponlarım</h1>
+            
+            <div style="display: grid; gap: 16px;">
+                <div class="order-card" style="background: var(--gradient-primary); color: white;">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <div style="font-size: 24px; font-weight: 800; margin-bottom: 8px;">50 AZN ENDİRİM</div>
+                            <div style="opacity: 0.9; margin-bottom: 8px;">100 AZN və üstü alışverişdə keçərlidir</div>
+                            <div style="font-size: 13px; opacity: 0.8;">Bitmə tarixi: 30 Aprel 2026</div>
+                        </div>
+                        <div style="text-align: center;">
+                            <div style="font-size: 14px; margin-bottom: 8px; opacity: 0.9;">KOD:</div>
+                            <div style="background: rgba(255,255,255,0.2); padding: 12px 24px; border-radius: 12px; font-weight: 700; letter-spacing: 2px;">NAX50</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="order-card">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <div style="font-size: 20px; font-weight: 800; margin-bottom: 8px; color: var(--primary);">20% ENDİRİM</div>
+                            <div style="color: var(--text-secondary); margin-bottom: 8px;">Kosmetika məhsullarında keçərlidir</div>
+                            <div style="font-size: 13px; color: var(--text-secondary);">Bitmə tarixi: 15 Aprel 2026</div>
+                        </div>
+                        <div style="text-align: center;">
+                            <div style="font-size: 14px; margin-bottom: 8px; color: var(--text-secondary);">KOD:</div>
+                            <div style="background: var(--bg); padding: 12px 24px; border-radius: 12px; font-weight: 700; letter-spacing: 2px; border: 2px dashed var(--border);">BEAUTY20</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="order-card" style="opacity: 0.6;">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <div style="font-size: 20px; font-weight: 800; margin-bottom: 8px;">Pulsuz Çatdırılma</div>
+                            <div style="color: var(--text-secondary); margin-bottom: 8px;">İstənilən məbləğdə keçərlidir</div>
+                            <div style="font-size: 13px; color: var(--error); font-weight: 600;"><i class="fas fa-times-circle"></i> Müddəti bitib</div>
+                        </div>
+                        <div style="text-align: center;">
+                            <div style="background: var(--bg); padding: 12px 24px; border-radius: 12px; font-weight: 700; color: var(--text-secondary); text-decoration: line-through;">FREESHIP</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CART PAGE -->
+        <div id="cartPage" class="page cart-page">
+            <h1 class="cart-title">Alışveriş Səbətim</h1>
+            
+            <div id="emptyCart">
+                <div class="cart-empty">
+                    <i class="fas fa-shopping-bag" style="font-size: 64px; color: var(--border); margin-bottom: 16px;"></i>
+                    <h3>Səbətiniz Boşdur</h3>
+                    <p>Alışverişə başlamaq üçün məhsulları kəşf edin</p>
+                    <button class="btn-primary" onclick="showPage('home')" style="margin-top: 24px;">
+                        Alışverişə Başla
+                    </button>
+                </div>
+            </div>
+
+            <div id="cartContent" style="display: grid; grid-template-columns: 1fr 380px; gap: 32px;">
+                <div class="cart-items" id="cartItems"></div>
+                
+                <div class="cart-summary">
+                    <h3 style="font-size: 20px; font-weight: 800; margin-bottom: 24px;">Sifariş Xülasəsi</h3>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 16px; color: var(--text-secondary);">
+                        <span>Aralıq Cəm</span>
+                        <span id="subtotal">0 AZN</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 16px; color: var(--text-secondary);">
+                        <span>Çatdırılma</span>
+                        <span style="color: var(--success); font-weight: 600;">Pulsuz</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; padding-top: 20px; border-top: 2px solid var(--border); font-size: 20px; font-weight: 800;">
+                        <span>Cəmi</span>
+                        <span id="total">0 AZN</span>
+                    </div>
+                    <button class="btn-auth" style="margin-top: 24px;" onclick="checkout()">
+                        <i class="fas fa-lock"></i> Ödənişə Keç
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- FAVORITES PAGE -->
+        <div id="favoritesPage" class="page">
+            <div style="padding: 40px 24px;">
+                <h1 style="font-size: 32px; font-weight: 800; margin-bottom: 32px;">
+                    <i class="fas fa-heart" style="color: var(--accent);"></i> Seçilmişlərim
+                </h1>
+                <div id="favoritesContent">
+                    <div class="products-grid" id="favoritesGrid"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PROFILE PAGE -->
+        <div id="profilePage" class="page profile-page">
+            <div class="profile-header">
+                <div class="profile-avatar">M</div>
+                <div class="profile-info">
+                    <h2>Mehriban Necefova</h2>
+                    <p>mehriban@email.com</p>
+                    <div style="margin-top: 12px; display: flex; gap: 16px; color: var(--text-secondary); font-size: 14px;">
+                        <span><i class="fas fa-shopping-bag"></i> 12 Sifariş</span>
+                        <span><i class="fas fa-star"></i> 450 Xal</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="profile-menu">
+                <button class="profile-menu-item" onclick="showPage('orders')">
+                    <span><i class="fas fa-box"></i> Sifarişlərim</span>
+                    <i class="fas fa-chevron-right" style="color: var(--text-secondary);"></i>
+                </button>
+                
+                <button class="profile-menu-item" onclick="showPage('addresses')">
+                    <span><i class="fas fa-map-marker-alt"></i> Ünvanlarım</span>
+                    <i class="fas fa-chevron-right" style="color: var(--text-secondary);"></i>
+                </button>
+                
+                <button class="profile-menu-item" onclick="showPage('coupons')">
+                    <span><i class="fas fa-ticket-alt"></i> Endirim Kuponlarım <span class="badge-new">Yeni</span></span>
+                    <i class="fas fa-chevron-right" style="color: var(--text-secondary);"></i>
+                </button>
+                
+                <button class="profile-menu-item" onclick="showToast('Ödəniş üsulları açıldı')">
+                    <span><i class="fas fa-credit-card"></i> Ödəniş Üsulları</span>
+                    <i class="fas fa-chevron-right" style="color: var(--text-secondary);"></i>
+                </button>
+                
+                <button class="profile-menu-item" onclick="showToast('Bildirişlər açıldı')">
+                    <span><i class="fas fa-bell"></i> Bildirişlər</span>
+                    <i class="fas fa-chevron-right" style="color: var(--text-secondary);"></i>
+                </button>
+                
+                <button class="profile-menu-item" onclick="showToast('Tənzimləmələr açıldı')">
+                    <span><i class="fas fa-cog"></i> Tənzimləmələr</span>
+                    <i class="fas fa-chevron-right" style="color: var(--text-secondary);"></i>
+                </button>
+                
+                <button class="profile-menu-item" onclick="showToast('Yardım mərkəzi açıldı')">
+                    <span><i class="fas fa-question-circle"></i> Yardım Mərkəzi</span>
+                    <i class="fas fa-chevron-right" style="color: var(--text-secondary);"></i>
+                </button>
+                
+                <button class="profile-menu-item" onclick="logout()" style="color: var(--error);">
+                    <span><i class="fas fa-sign-out-alt" style="color: var(--error);"></i> Çıxış Et</span>
+                    <i class="fas fa-chevron-right" style="color: var(--text-secondary);"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Bottom Navigation -->
+        <nav class="mobile-nav">
+            <ul class="mobile-nav-list">
+                <li><button class="active" onclick="showPage('home')" id="mobile-nav-home"><i class="fas fa-home"></i>Ana Səhifə</button></li>
+                <li><button onclick="showPage('favorites')" id="mobile-nav-favorites"><i class="fas fa-heart"></i>Seçilmiş</button></li>
+                <li><button onclick="showPage('cart')" id="mobile-nav-cart"><i class="fas fa-shopping-cart"></i>Səbət</button></li>
+                <li><button onclick="showPage('profile')" id="mobile-nav-profile"><i class="fas fa-user"></i>Hesab</button></li>
+            </ul>
+        </nav>
+
+        <!-- Toast -->
+        <div class="toast" id="toast">
+            <i class="fas fa-check-circle" style="color: var(--success);"></i>
+            <span id="toastMessage">Mesaj</span>
+        </div>
+    </div>
+
+    <script>
+        // Global Variables
+        let currentUser = { name: 'Mehriban', surname: 'Necefova', email: 'mehriban@email.com' };
+        let cart = [];
+        let favorites = [];
+        let products = [
+            { id: 1, brand: "Nike", name: "Air Max 270 - İdman Ayaqqabısı", price: 189.99, originalPrice: 249.99, discount: 24, rating: 4.8, reviews: 2456, image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&h=500&fit=crop", category: "ayakkabi" },
+            { id: 2, brand: "Zara", name: "Oversize Blazer Gödəkçə", price: 89.99, originalPrice: 129.99, discount: 31, rating: 4.6, reviews: 892, image: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=400&h=500&fit=crop", category: "kadin" },
+            { id: 3, brand: "Defacto", name: "Slim Fit Köynək", price: 29.99, originalPrice: 44.99, discount: 33, rating: 4.5, reviews: 1234, image: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=400&h=500&fit=crop", category: "erkek" },
+            { id: 4, brand: "H&M", name: "Yay Donu", price: 49.99, originalPrice: 79.99, discount: 37, rating: 4.7, reviews: 567, image: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=400&h=500&fit=crop", category: "kadin" },
+            { id: 5, brand: "LC Waikiki", name: "Kot Şalvar", price: 39.99, originalPrice: 59.99, discount: 33, rating: 4.4, reviews: 445, image: "https://images.unsplash.com/photo-1542272454315-4c01d7abdf4a?w=400&h=500&fit=crop", category: "erkek" },
+            { id: 6, brand: "Koton", name: "Basic Tişört", price: 19.99, originalPrice: 34.99, discount: 43, rating: 4.3, reviews: 3421, image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400&h=500&fit=crop", category: "erkek" }
+        ];
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            renderProducts();
+            updateCartCount();
+        });
+
+        // Page Navigation
+        function showPage(pageName) {
+            document.querySelectorAll('.auth-page, .page').forEach(p => p.classList.remove('active'));
+            document.getElementById('appContainer').classList.remove('active');
+
+            if (pageName === 'login') {
+                document.getElementById('loginPage').classList.add('active');
+            } else if (pageName === 'register') {
+                document.getElementById('registerPage').classList.add('active');
+            } else {
+                document.getElementById('appContainer').classList.add('active');
+                const pageEl = document.getElementById(pageName + 'Page');
+                if (pageEl) {
+                    pageEl.classList.add('active');
+                } else {
+                    document.getElementById('homePage').classList.add('active');
+                }
+                
+                if (pageName === 'cart') {
+                    renderCart();
+                } else if (pageName === 'kosmetik') {
+                    renderKosmetikProducts();
+                }
+            }
+            
+            // Update mobile nav
+            document.querySelectorAll('.mobile-nav button').forEach(b => b.classList.remove('active'));
+            const navBtn = document.getElementById('mobile-nav-' + pageName);
+            if (navBtn) navBtn.classList.add('active');
+            
+            window.scrollTo(0, 0);
+        }
+
+        // Auth Functions
+        function handleLogin(e) {
+            e.preventDefault();
+            showToast('Giriş uğurlu!');
+            showPage('home');
+        }
+
+        function handleRegister(e) {
+            e.preventDefault();
+            showToast('Qeydiyyat tamamlandı!');
+            showPage('home');
+        }
+
+        function logout() {
+            showToast('Çıxış edildi');
+            showPage('login');
+        }
+
+        // Render Products
+        function renderProducts() {
+            const grid = document.getElementById('productsGrid');
+            if (grid) {
+                grid.innerHTML = products.map(p => createProductCard(p)).join('');
+            }
+        }
+
+        function createProductCard(product) {
+            const isFav = favorites.includes(product.id);
+            return `
+                <div class="product-card" onclick="showProductDetail(${product.id})">
+                    <span class="product-badge">-${product.discount}%</span>
+                    <button class="wishlist-btn ${isFav ? 'active' : ''}" onclick="event.stopPropagation(); toggleFavorite(${product.id})">
+                        <i class="${isFav ? 'fas' : 'far'} fa-heart"></i>
+                    </button>
+                    <img src="${product.image}" alt="${product.name}" class="product-image">
+                    <div class="product-info">
+                        <div class="product-brand">${product.brand}</div>
+                        <div class="product-name">${product.name}</div>
+                        <div class="product-price">
+                            <span class="current-price">${product.price.toFixed(2)} AZN</span>
+                            <span class="original-price">${product.originalPrice.toFixed(2)} AZN</span>
+                        </div>
+                    </div>
+                    <button class="add-to-cart" onclick="event.stopPropagation(); addToCart(${product.id})">
+                        <i class="fas fa-shopping-bag"></i> Səbətə Əlavə Et
+                    </button>
+                </div>
+            `;
+        }
+
+        // Cart Functions
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            if (product) {
+                cart.push({...product, cartId: Date.now()});
+                updateCartCount();
+                showToast(product.name + ' səbətə əlavə edildi!');
+            }
+        }
+
+        function updateCartCount() {
+            document.getElementById('cartCount').textContent = cart.length;
+        }
+
+        function renderCart() {
+            const cartItems = document.getElementById('cartItems');
+            const emptyCart = document.getElementById('emptyCart');
+            const cartContent = document.getElementById('cartContent');
+            
+            if (cart.length === 0) {
+                emptyCart.style.display = 'block';
+                cartContent.style.display = 'none';
+                return;
+            }
+            
+            emptyCart.style.display = 'none';
+            cartContent.style.display = 'grid';
+            
+            cartItems.innerHTML = cart.map((item, index) => `
+                <div class="cart-item">
+                    <img src="${item.image}" alt="${item.name}" class="cart-item-image">
+                    <div class="cart-item-details">
+                        <div style="color: var(--primary); font-weight: 700; font-size: 12px;">${item.brand}</div>
+                        <div style="font-weight: 700; margin-bottom: 8px;">${item.name}</div>
+                        <div style="font-size: 20px; font-weight: 800; color: var(--primary);">${item.price.toFixed(2)} AZN</div>
+                        <button class="remove-btn" onclick="removeFromCart(${index})">
+                            <i class="fas fa-trash"></i> Sil
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+            
+            const total = cart.reduce((sum, item) => sum + item.price, 0);
+            document.getElementById('subtotal').textContent = total.toFixed(2) + ' AZN';
+            document.getElementById('total').textContent = total.toFixed(2) + ' AZN';
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartCount();
+            renderCart();
+            showToast('Məhsul silindi');
+        }
+
+        // Seller Functions
+        function openAddProductModal() {
+            document.getElementById('addProductModal').classList.add('active');
+        }
+
+        function closeAddProductModal() {
+            document.getElementById('addProductModal').classList.remove('active');
+        }
+
+        function handleAddProduct(e) {
+            e.preventDefault();
+            
+            const newProduct = {
+                id: products.length + 1,
+                brand: document.getElementById('productBrand').value,
+                name: document.getElementById('productName').value,
+                price: parseFloat(document.getElementById('productDiscount').value) || parseFloat(document.getElementById('productPrice').value),
+                originalPrice: parseFloat(document.getElementById('productPrice').value),
+                discount: Math.round((1 - (parseFloat(document.getElementById('productDiscount').value || document.getElementById('productPrice').value) / parseFloat(document.getElementById('productPrice').value))) * 100),
+                rating: 0,
+                reviews: 0,
+                image: document.getElementById('productImage').value || "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400&h=500&fit=crop",
+                category: document.getElementById('productCategory').value
+            };
+            
+            products.unshift(newProduct);
+            showToast('Məhsul uğurla əlavə edildi!');
+            closeAddProductModal();
+            renderProducts();
+            
+            // Reset form
+            e.target.reset();
+        }
+
+        // Orders Functions
+        function filterOrders(type, btn) {
+            document.querySelectorAll('.orders-tab').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            showToast(type + ' sifarişlər göstərilir');
+        }
+
+        // Cosmetics Face Test Functions
+        function renderKosmetikProducts() {
+            const kosmetikProducts = [
+                { id: 101, brand: "MAC", name: "Matte Lipstick - Ruby Woo", price: 45.99, originalPrice: 55.99, discount: 18, image: "https://images.unsplash.com/photo-1586495777744-4413f21062fa?w=400&h=500&fit=crop", category: "kozmetik" },
+                { id: 102, brand: "Maybelline", name: "Fit Me Foundation", price: 24.99, originalPrice: 32.99, discount: 24, image: "https://images.unsplash.com/photo-1612817288484-6f916006741a?w=400&h=500&fit=crop", category: "kozmetik" },
+                { id: 103, brand: "NYX", name: "Soft Matte Lip Cream", price: 19.99, originalPrice: 25.99, discount: 23, image: "https://images.unsplash.com/photo-1625093742435-6fa192b6fb10?w=400&h=500&fit=crop", category: "kozmetik" }
+            ];
+            
+            const grid = document.getElementById('kosmetikProducts');
+            if (grid) {
+                grid.innerHTML = kosmetikProducts.map(p => createProductCard(p)).join('');
+            }
+        }
+
+        function handleFaceUpload(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const preview = document.getElementById('facePreview');
+                    const uploadArea = document.getElementById('faceUploadArea');
+                    const uploadContent = document.getElementById('uploadContent');
+                    
+                    preview.src = e.target.result;
+                    preview.classList.add('active');
+                    uploadArea.classList.add('has-image');
+                    uploadContent.style.display = 'none';
+                    
+                    document.getElementById('cosmeticsControls').style.display = 'grid';
+                    showToast('Şəkil yükləndi! İndi makiyaj seçimləri edə bilərsiniz.');
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function selectTone(el, tone) {
+            document.querySelectorAll('.color-option').forEach(c => c.classList.remove('active'));
+            el.classList.add('active');
+            showTestResult(`Tonal krem üçün ${tone} ton seçildi. Dəri tonunuza uyğundur!`);
+        }
+
+        function selectLipColor(el, color) {
+            el.parentElement.querySelectorAll('.color-option').forEach(c => c.classList.remove('active'));
+            el.classList.add('active');
+            showTestResult('Seçilmiş dodaq boyası üz rənginizə uyğundur!');
+        }
+
+        function selectEyeColor(el, color) {
+            el.parentElement.querySelectorAll('.color-option').forEach(c => c.classList.remove('active'));
+            el.classList.add('active');
+            showTestResult('Göz kölgəsi rəngi seçildi. Göz rənginizə uyğundur!');
+        }
+
+        function selectBronzer(el, color) {
+            el.parentElement.querySelectorAll('.color-option').forEach(c => c.classList.remove('active'));
+            el.classList.add('active');
+            showTestResult('Bronzer seçildi. Üz formanıza uyğundur!');
+        }
+
+        function updateIntensity(type, value) {
+            console.log(type + ' intensity: ' + value);
+        }
+
+        function showTestResult(message) {
+            const result = document.getElementById('testResult');
+            document.getElementById('testResultText').textContent = message;
+            result.classList.add('active');
+        }
+
+        // Favorites
+        function toggleFavorite(productId) {
+            const index = favorites.indexOf(productId);
+            if (index > -1) {
+                favorites.splice(index, 1);
+                showToast('Seçilmişlərdən silindi');
+            } else {
+                favorites.push(productId);
+                showToast('Seçilmişlərə əlavə edildi');
+            }
+            renderProducts();
+            renderFavorites();
+        }
+
+        function renderFavorites() {
+            const grid = document.getElementById('favoritesGrid');
+            if (!grid) return;
+            
+            const favProducts = products.filter(p => favorites.includes(p.id));
+            if (favProducts.length === 0) {
+                grid.innerHTML = '<p style="text-align: center; color: var(--text-secondary); padding: 40px;">Seçilmişlər boşdur</p>';
+                return;
+            }
+            
+            grid.innerHTML = favProducts.map(p => createProductCard(p)).join('');
+        }
+
+        // Utilities
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMessage').textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        function showCategory(cat) {
+            if (cat === 'kozmetik') {
+                showPage('kosmetik');
+                return;
+            }
+            
+            showPage('category');
+            document.getElementById('categoryTitle').textContent = cat === 'all' ? 'Bütün Məhsullar' : cat.charAt(0).toUpperCase() + cat.slice(1);
+            
+            const filtered = cat === 'all' ? products : products.filter(p => p.category === cat);
+            const grid = document.getElementById('categoryProducts');
+            if (grid) {
+                grid.innerHTML = filtered.map(p => createProductCard(p)).join('');
+            }
+        }
+
+        function showProductDetail(id) {
+            showToast('Məhsul detalları yüklənir...');
+        }
+
+        function checkout() {
+            if (cart.length === 0) {
+                showToast('Səbət boşdur!');
+                return;
+            }
+            showToast('Ödəniş səhifəsinə yönləndirilir...');
+        }
+
+        function handleSearch() {
+            const query = document.getElementById('searchInput').value;
+            if (query) {
+                showToast('Axtarılır: ' + query);
+                showCategory('all');
+            }
+        }
+    </script>
+</body>
+</html>
